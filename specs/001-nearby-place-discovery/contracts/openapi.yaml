@@ -1,0 +1,355 @@
+openapi: 3.0.3
+info:
+  title: Nearby API
+  version: "0.1.0"
+  description: >
+    Contract for the Nearby Place Discovery feature. Derived from spec.md functional
+    requirements; not an implementation. All error responses use the shape defined in
+    #/components/schemas/Error (research.md decision #9).
+servers:
+  - url: /api
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/register:
+    post:
+      summary: Register a new account (FR-001, FR-001a)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, displayName]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                displayName: { type: string, minLength: 1 }
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResult" }
+        "400":
+          description: Invalid input (e.g., password does not meet FR-001a rules)
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "409":
+          description: Email already in use
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  /auth/login:
+    post:
+      summary: Log in with credentials (FR-002)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResult" }
+        "401":
+          description: Invalid credentials (message does not reveal which field was wrong)
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  /auth/refresh:
+    post:
+      summary: Exchange a refresh token for a new access token (FR-003, FR-004; research.md #7)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        "200":
+          description: New token pair issued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResult" }
+        "401":
+          description: Refresh token invalid, reused, or expired — caller must log in again
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  /auth/logout:
+    post:
+      summary: Invalidate the caller's current refresh token
+      responses:
+        "204":
+          description: Logged out
+
+  /categories:
+    get:
+      summary: List available place categories (FR-007, FR-028)
+      security: []
+      responses:
+        "200":
+          description: Category list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Category" }
+
+  /places/nearby:
+    get:
+      summary: Search for nearby places (FR-006 through FR-011a)
+      security: []
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema: { type: number, format: double }
+        - name: lng
+          in: query
+          required: true
+          schema: { type: number, format: double }
+        - name: category
+          in: query
+          required: true
+          schema: { type: string }
+          description: Category key (e.g., "supermarket")
+        - name: radiusKm
+          in: query
+          required: true
+          schema: { type: number, enum: [1, 3, 5, 10, 25] }
+          description: Must be one of the FR-008 preset values
+      responses:
+        "200":
+          description: >
+            Up to 20 matching places within radiusKm, ordered nearest-to-farthest
+            (FR-009, FR-010, FR-011, FR-011a). Empty array (not an error) when none match.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/PlaceSummary" }
+        "400":
+          description: Invalid lat/lng/category/radiusKm (FR-027)
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "502":
+          description: External location/place source unavailable (FR-025); a friendly message accompanies this in the response body
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  /places/geocode:
+    get:
+      summary: Resolve a free-text address/place name to coordinates (FR-006)
+      security: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema: { type: string, minLength: 1 }
+      responses:
+        "200":
+          description: Candidate matches for the caller to disambiguate between
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/GeocodeCandidate" }
+        "400":
+          description: Address could not be resolved to any candidate (FR-021)
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  /places/{placeId}:
+    get:
+      summary: Get full place details (FR-013)
+      security: []
+      parameters:
+        - name: placeId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Place details including reviews
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlaceDetail" }
+        "404":
+          description: Place not found
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  /places/{placeId}/reviews:
+    post:
+      summary: Submit or update the caller's own review for this place (FR-014, FR-015, FR-015a)
+      parameters:
+        - name: placeId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                text: { type: string, nullable: true }
+      responses:
+        "200":
+          description: Review created or updated (idempotent upsert per caller+place)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Review" }
+        "400":
+          description: Rating out of range or invalid input (FR-014, FR-027)
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "401":
+          description: Caller is not authenticated (FR-019)
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+    delete:
+      summary: Delete the caller's own review for this place (FR-015a)
+      parameters:
+        - name: placeId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Review deleted
+        "401":
+          description: Caller is not authenticated
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "404":
+          description: Caller has no review for this place
+
+  /places/{placeId}/favorite:
+    post:
+      summary: Add this place to the caller's favorites (FR-016, FR-017)
+      parameters:
+        - name: placeId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Favorited (idempotent — already-favorited returns 204, not a duplicate or error)
+        "401":
+          description: Caller is not authenticated (FR-019)
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+    delete:
+      summary: Remove this place from the caller's favorites (FR-016)
+      parameters:
+        - name: placeId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Un-favorited (idempotent — not-favorited also returns 204)
+        "401":
+          description: Caller is not authenticated
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+  /favorites:
+    get:
+      summary: List the caller's favorite places
+      responses:
+        "200":
+          description: Favorite places
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/PlaceSummary" }
+        "401":
+          description: Caller is not authenticated
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    AuthResult:
+      type: object
+      properties:
+        accessToken: { type: string }
+        accessTokenExpiresAt: { type: string, format: date-time }
+        refreshToken: { type: string }
+        userId: { type: string, format: uuid }
+        displayName: { type: string }
+
+    Category:
+      type: object
+      properties:
+        key: { type: string, example: supermarket }
+        displayName: { type: string, example: Supermarket }
+
+    PlaceSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        category: { $ref: "#/components/schemas/Category" }
+        address: { type: string }
+        distanceKm: { type: number, format: double }
+        averageRating:
+          type: number
+          nullable: true
+          description: Null/absent means "not yet rated" (FR-012)
+        reviewCount: { type: integer }
+
+    PlaceDetail:
+      allOf:
+        - $ref: "#/components/schemas/PlaceSummary"
+        - type: object
+          properties:
+            reviews:
+              type: array
+              items: { $ref: "#/components/schemas/Review" }
+            callerFavorited:
+              type: boolean
+              description: Present only when the caller is authenticated
+
+    Review:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        authorDisplayName: { type: string }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        text: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time, nullable: true }
+
+    GeocodeCandidate:
+      type: object
+      properties:
+        label: { type: string, description: Human-readable disambiguation label }
+        lat: { type: number, format: double }
+        lng: { type: number, format: double }
+
+    Error:
+      type: object
+      description: RFC 9457 problem+json, extended with errorCode and correlationId (research.md #9)
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        errorCode: { type: string, example: RADIUS_OUT_OF_RANGE }
+        correlationId: { type: string, format: uuid }

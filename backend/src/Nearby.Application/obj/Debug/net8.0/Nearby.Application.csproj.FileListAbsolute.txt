@@ -1,0 +1,15 @@
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\bin\Debug\net8.0\Nearby.Application.deps.json
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\bin\Debug\net8.0\Nearby.Application.dll
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\bin\Debug\net8.0\Nearby.Application.pdb
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\bin\Debug\net8.0\Nearby.Domain.dll
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\bin\Debug\net8.0\Nearby.Domain.pdb
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.Application.csproj.AssemblyReference.cache
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.Application.AssemblyInfoInputs.cache
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.Application.AssemblyInfo.cs
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.Application.csproj.CoreCompileInputs.cache
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.A.77C3420B.Up2Date
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.Application.dll
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\refint\Nearby.Application.dll
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\Nearby.Application.pdb
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Application\obj\Debug\net8.0\ref\Nearby.Application.dll

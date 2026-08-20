@@ -1,0 +1,8 @@
+<div class="error-page" role="alert">
+  <p class="error-page__message">{{ message() }}</p>
+  @if (correlationId()) {
+    <p class="error-page__correlation-id">
+      Reference: <code>{{ correlationId() }}</code>
+    </p>
+  }
+</div>

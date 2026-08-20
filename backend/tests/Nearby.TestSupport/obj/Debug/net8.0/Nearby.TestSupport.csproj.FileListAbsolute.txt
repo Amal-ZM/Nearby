@@ -1,0 +1,17 @@
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\bin\Debug\net8.0\Nearby.TestSupport.deps.json
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\bin\Debug\net8.0\Nearby.TestSupport.dll
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\bin\Debug\net8.0\Nearby.TestSupport.pdb
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\bin\Debug\net8.0\Nearby.Application.dll
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\bin\Debug\net8.0\Nearby.Domain.dll
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\bin\Debug\net8.0\Nearby.Application.pdb
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\bin\Debug\net8.0\Nearby.Domain.pdb
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.TestSupport.csproj.AssemblyReference.cache
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.TestSupport.GeneratedMSBuildEditorConfig.editorconfig
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.TestSupport.AssemblyInfoInputs.cache
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.TestSupport.AssemblyInfo.cs
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.TestSupport.csproj.CoreCompileInputs.cache
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.T.6877FF97.Up2Date
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.TestSupport.dll
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\refint\Nearby.TestSupport.dll
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\Nearby.TestSupport.pdb
+C:\TechProcess\Work\Nearby\backend\tests\Nearby.TestSupport\obj\Debug\net8.0\ref\Nearby.TestSupport.dll

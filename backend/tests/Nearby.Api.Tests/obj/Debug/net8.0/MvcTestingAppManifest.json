@@ -1,0 +1,7 @@
+{
+  "Nearby.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\TechProcess\\Work\\Nearby\\backend\\src\\Nearby.Api",
+  "Nearby.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\TechProcess\\Work\\Nearby\\backend\\src\\Nearby.Application",
+  "Nearby.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\TechProcess\\Work\\Nearby\\backend\\src\\Nearby.Domain",
+  "Nearby.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\TechProcess\\Work\\Nearby\\backend\\src\\Nearby.Infrastructure",
+  "Nearby.TestSupport, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\TechProcess\\Work\\Nearby\\backend\\tests\\Nearby.TestSupport"
+}

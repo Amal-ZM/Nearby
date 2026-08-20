@@ -1,0 +1,18 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__suggestion {
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+}

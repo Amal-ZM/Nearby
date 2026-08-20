@@ -1,0 +1,11 @@
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\bin\Debug\net8.0\Nearby.Domain.deps.json
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\bin\Debug\net8.0\Nearby.Domain.dll
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\bin\Debug\net8.0\Nearby.Domain.pdb
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\Nearby.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\Nearby.Domain.AssemblyInfoInputs.cache
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\Nearby.Domain.AssemblyInfo.cs
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\Nearby.Domain.csproj.CoreCompileInputs.cache
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\Nearby.Domain.dll
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\refint\Nearby.Domain.dll
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\Nearby.Domain.pdb
+C:\TechProcess\Work\Nearby\backend\src\Nearby.Domain\obj\Debug\net8.0\ref\Nearby.Domain.dll
